@@ -63,5 +63,4 @@ class TestTicketSystem(unittest.TestCase):
         )
 
 
-if _name_ == "__main__":
-    unittest.main()
+

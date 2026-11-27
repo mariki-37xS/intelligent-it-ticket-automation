@@ -20,7 +20,7 @@ def classify_ticket(description):
             "software", "application", "installation"
         ],
         "Security Incident": [
-            "phishing", "malware", "virus", "breach"
+            "phishing", "malware", "virus", "breach" , "ransomware" , "cyberattack" , "data leak" 
         ]
     }
 

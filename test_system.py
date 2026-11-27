@@ -62,5 +62,11 @@ class TestTicketSystem(unittest.TestCase):
             get_recommendations("Network Support")
         )
 
-
+    def test_ransomware_ticket(self):
+        self.assertEqual(
+            classify_ticket(
+                "Company-wide ransomware attack affecting all users."
+            ),
+            "Security Incident"
+        )
 

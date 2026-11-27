@@ -1,29 +1,39 @@
 # Intelligent IT Ticket Automation System
 # Project 3 - IT Support Portfolio
 
+from classifier import classify_ticket
+from priority import determine_priority, determine_escalation
+from recommendations import get_recommendations
+
+
 def main():
     print("=" * 50)
     print("INTELLIGENT IT TICKET AUTOMATION SYSTEM")
     print("=" * 50)
 
-    description = input("Describe your IT issue: ")
-    ticket = description.lower()
+    description = input("Describe your IT issue: ").strip()
 
-    if "vpn" in ticket or "network" in ticket:
-        category = "Network Support"
-    elif "password" in ticket or "login" in ticket:
-        category = "Identity and Access Management"
-    elif "email" in ticket or "outlook" in ticket:
-        category = "Email Support"
-    elif "computer" in ticket or "laptop" in ticket:
-        category = "Hardware Support"
-    else:
-        category = "General IT Support"
+    if not description:
+        print("Please enter a valid issue description.")
+        return
+
+    category = classify_ticket(description)
+    priority = determine_priority(description, category)
+    escalation = determine_escalation(priority)
+    recommendations = get_recommendations(category)
 
     print("\n--- Ticket Analysis ---")
     print("Issue:", description)
     print("Category:", category)
-    print("Status: Assigned for review")
+    print("Priority:", priority)
+    print("Escalation:", escalation)
+    print("Status: Pending review")
+
+    print("\n--- Recommended Troubleshooting ---")
+
+    for number, step in enumerate(recommendations, 1):
+        print(f"{number}. {step}")
+
     print("=" * 50)
 
 
